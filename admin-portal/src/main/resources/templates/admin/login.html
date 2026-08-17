@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Servicing Portal sign in</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}"/>
+</head>
+<body>
+<div class="header">
+    <h1>Pennine Bank &mdash; Servicing Portal</h1>
+</div>
+<div class="panel">
+    <form method="post" th:action="@{/login}">
+        <label for="username">Operator ID</label>
+        <input type="text" id="username" name="username"/>
+        <label for="password">Credential</label>
+        <input type="password" id="password" name="password"/>
+        <label><input type="checkbox" name="remember-me"/> Keep me signed in on this desktop</label>
+        <button type="submit">Sign in</button>
+    </form>
+</div>
+</body>
+</html>

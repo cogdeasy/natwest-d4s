@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: admin-portal
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  thymeleaf:
+    cache: true
+
+server:
+  port: 8083
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    env:
+      show-values: always
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.penninebank: INFO

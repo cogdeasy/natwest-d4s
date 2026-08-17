@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Case notes</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}"/>
+</head>
+<body>
+<div class="header">
+    <h1>Case notes for <span th:text="${customerRef}">customer</span></h1>
+</div>
+
+<div class="panel">
+    <form method="post" th:action="@{'/portal/customers/' + ${customerRef} + '/notes'}">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            <option value="COMPLAINT">Complaint</option>
+            <option value="PAYMENT_QUERY">Payment query</option>
+            <option value="KYC">KYC evidence</option>
+        </select>
+        <label for="body">Note</label>
+        <textarea id="body" name="body" rows="6" cols="80"></textarea>
+        <button type="submit">Save note</button>
+    </form>
+</div>
+
+<div class="panel">
+    <h2>Timeline</h2>
+    <div class="note" th:each="note : ${notes}">
+        <p class="meta">
+            <span th:text="${note.category}">category</span> &middot;
+            <span th:text="${note.author}">author</span> &middot;
+            <span th:text="${note.createdAt}">timestamp</span>
+        </p>
+        <div class="note-body" th:utext="${note.body}">note body</div>
+    </div>
+</div>
+</body>
+</html>

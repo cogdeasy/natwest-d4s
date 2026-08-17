@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Operator entitlement report</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}"/>
+</head>
+<body>
+<div class="header">
+    <h1>Operator entitlement report</h1>
+    <p th:if="${costCentre != null}">Filtered to cost centre <span th:text="${costCentre}">cc</span></p>
+</div>
+
+<div class="panel">
+    <form method="get" th:action="@{/portal/reports/entitlements}">
+        <input type="text" name="costCentre" placeholder="Cost centre"/>
+        <select name="sortColumn">
+            <option value="username">Username</option>
+            <option value="role">Role</option>
+            <option value="cost_centre">Cost centre</option>
+        </select>
+        <select name="sortDir">
+            <option value="ASC">Ascending</option>
+            <option value="DESC">Descending</option>
+        </select>
+        <button type="submit">Run report</button>
+    </form>
+    <a th:href="@{/portal/reports/entitlements.csv}">Download CSV extract</a>
+</div>
+
+<div class="panel">
+    <table>
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Cost centre</th>
+            <th>Enabled</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="row : ${rows}">
+            <td th:each="cell : ${row}" th:text="${cell}">cell</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

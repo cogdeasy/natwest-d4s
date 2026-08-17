@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:mysql://uat-db.svc.penninebank.internal:3306/servicing_portal
+    username: svc_portal_uat
+    password: Portal-UAT-9Kq2Vt5m
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+portal:
+  core-banking:
+    base-url: https://core-uat.penninebank.internal
+    api-key: cb_uat_a41d9f3b70c84e15b8d26fa9c0731e58

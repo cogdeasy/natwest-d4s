@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Operator administration</title>
+    <link rel="stylesheet" th:href="@{/css/portal.css}"/>
+</head>
+<body>
+<div class="header">
+    <h1>Operator administration</h1>
+</div>
+
+<div class="panel">
+    <table>
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Cost centre</th>
+            <th>Enabled</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="operator : ${operators}">
+            <td th:text="${operator.username}">username</td>
+            <td th:text="${operator.displayName}">name</td>
+            <td th:text="${operator.role}">role</td>
+            <td th:text="${operator.costCentre}">cost centre</td>
+            <td th:text="${operator.enabled}">enabled</td>
+            <td>
+                <form method="post" th:action="@{'/portal/operators/' + ${operator.id} + '/role'}">
+                    <select name="role">
+                        <option th:each="r : ${roles}" th:value="${r}" th:text="${r}">role</option>
+                    </select>
+                    <button type="submit">Change role</button>
+                </form>
+                <form method="post" th:action="@{'/portal/operators/' + ${operator.id} + '/enabled'}">
+                    <input type="hidden" name="enabled" value="false"/>
+                    <button type="submit">Disable</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="panel">
+    <h2>Provision operator</h2>
+    <form method="post" th:action="@{/portal/operators}">
+        <input type="text" name="username" placeholder="Username"/>
+        <input type="text" name="displayName" placeholder="Display name"/>
+        <input type="text" name="costCentre" placeholder="Cost centre"/>
+        <select name="role">
+            <option th:each="r : ${roles}" th:value="${r}" th:text="${r}">role</option>
+        </select>
+        <input type="text" name="initialPassword" placeholder="Initial credential"/>
+        <button type="submit">Provision</button>
+    </form>
+</div>
+</body>
+</html>
