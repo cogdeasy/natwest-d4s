@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:reconciliation;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  flyway:
+    enabled: true
+
+reconciliation:
+  cron: "0 30 1 * * *"
+  inbound-dir: ${java.io.tmpdir}/settlement-inbound
