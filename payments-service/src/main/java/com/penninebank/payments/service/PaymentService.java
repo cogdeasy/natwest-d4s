@@ -23,7 +23,8 @@ public class PaymentService {
 
     @Transactional
     public PaymentInstruction submit(PaymentInstruction instruction) {
-        return accept(instruction);
+        return repository.findByIdempotencyKey(instruction.getIdempotencyKey())
+                .orElseGet(() -> accept(instruction));
     }
 
     private PaymentInstruction accept(PaymentInstruction instruction) {
