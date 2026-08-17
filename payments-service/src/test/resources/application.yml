@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:paymentsdb;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+payments:
+  standing-orders:
+    cron: "0 0 2 * * *"
+  reports:
+    export-dir: ${java.io.tmpdir}/payments-exports
+  webhooks:
+    allowed-hosts: corporate-callbacks.penninebank.internal,events.corporate-gateway.example
+
+platform:
+  jwt:
+    signing-key: test-signing-key-0123456789

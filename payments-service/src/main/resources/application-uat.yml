@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:mysql://uat-db.svc.penninebank.internal:3306/payments
+    username: svc_payments_uat
+    password: Pennine-UAT-Pay-4Bd8Xr1
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+payments:
+  reports:
+    export-dir: /mnt/servicing/exports
+  scheme-gateway:
+    base-url: https://fps-uat.scheme-gateway.example
+    client-id: pennine-payments-uat
+    client-secret: sk_uat_3f9a7c21b48e4d05ae6f8b2c1d7e0934
+
+platform:
+  jwt:
+    signing-key: uat-hs256-6d1c4f80a2b34e5f9c0d1a2b3c4d5e6f

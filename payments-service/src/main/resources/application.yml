@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: payments-service
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+payments:
+  standing-orders:
+    cron: "0 0 2 * * *"
+  reports:
+    export-dir: /var/servicing/exports
+  webhooks:
+    allowed-hosts: corporate-callbacks.penninebank.internal,events.corporate-gateway.example
+
+platform:
+  jwt:
+    signing-key: ${PLATFORM_JWT_SIGNING_KEY:changeit}
+
+logging:
+  level:
+    root: INFO
+    com.penninebank: INFO
