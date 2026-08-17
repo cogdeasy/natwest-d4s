@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:mysql://uat-db.svc.penninebank.internal:3306/customer
+    username: svc_customer_uat
+    password: Pennine-UAT-Db-7F3a9Qk2
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+
+servicing:
+  documents:
+    base-dir: /mnt/servicing/kyc
+
+platform:
+  jwt:
+    signing-key: uat-hs256-6d1c4f80a2b34e5f9c0d1a2b3c4d5e6f
+  identity-provider:
+    base-url: https://idv-uat.trustflow-verify.example
+    api-key: idv_live_9c2b1f7e4a5d4c8ab0e1f2a3b4c5d6e7
+
+logging:
+  level:
+    root: INFO
+    com.penninebank: DEBUG
